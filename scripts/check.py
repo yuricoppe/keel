@@ -6,8 +6,8 @@
 Checks:
   - every skill folder has a SKILL.md whose frontmatter name matches the folder
   - descriptions exist and stay within 1024 characters
-  - .claude-plugin/plugin.json lists exactly the skill folders, and the
-    marketplace version matches the plugin version
+  - .claude-plugin/plugin.json lists exactly the skill folders and holds the
+    only version; the marketplace entry declares none
   - "Call the Skill tool with "x"" only names model-invoked skills: keel's own,
     or an allowed external one
   - relative Markdown links resolve
@@ -81,9 +81,13 @@ def check_manifest():
     present = {p.name for p in SKILLS.iterdir() if p.is_dir()}
     if listed != present:
         err(f"plugin.json skills differ from skills/: only listed {sorted(listed - present)}, only present {sorted(present - listed)}")
-    versions = {p["version"] for p in market["plugins"] if p["name"] == plugin["name"]}
-    if versions != {plugin["version"]}:
-        err(f"marketplace version {versions} differs from plugin version {plugin['version']}")
+    # The version lives only in plugin.json: Claude Code reads it first and
+    # ignores a second copy in the marketplace entry without warning.
+    for entry in market["plugins"]:
+        if "version" in entry:
+            err(f"marketplace.json entry '{entry['name']}' declares a version; keep it only in plugin.json")
+    if not plugin.get("version"):
+        err("plugin.json has no version")
 
 
 def check_skill_calls(user_invoked, model_invoked):

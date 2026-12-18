@@ -9,7 +9,6 @@
     {
       "name": "keel",
       "source": "./",
-      "version": "0.1.0",
       "description": "Idea to deploy and maintenance, with UX and accessibility in every phase.",
       "category": "engineering",
       "keywords": ["engineering", "ux", "accessibility", "tdd", "release"]
