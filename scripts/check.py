@@ -8,6 +8,7 @@ Checks:
   - descriptions exist and stay within 1024 characters
   - .claude-plugin/plugin.json lists exactly the skill folders and holds the
     only version; the marketplace entry declares none
+  - the feedback issue form offers exactly those skills
   - "Call the Skill tool with "x"" only names model-invoked skills: keel's own,
     or an allowed external one
   - relative Markdown links resolve
@@ -88,6 +89,14 @@ def check_manifest():
             err(f"marketplace.json entry '{entry['name']}' declares a version; keep it only in plugin.json")
     if not plugin.get("version"):
         err("plugin.json has no version")
+    # The feedback form's skill dropdown must offer exactly the plugin's skills.
+    form = ROOT / ".github/ISSUE_TEMPLATE/skill-feedback.yml"
+    if form.exists():
+        text = form.read_text(encoding="utf-8")
+        block = re.search(r"id: skill\n(.*?)\n  - type:", text, flags=re.S)
+        options = set(re.findall(r"^        - (\S+)$", block.group(1), flags=re.M)) if block else set()
+        if options != listed:
+            err(f"skill-feedback.yml dropdown differs from plugin.json: missing {sorted(listed - options)}, extra {sorted(options - listed)}")
 
 
 def check_skill_calls(user_invoked, model_invoked):

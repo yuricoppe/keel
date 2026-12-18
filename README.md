@@ -67,6 +67,10 @@ Depois, em cada repositório, rode `/keel:setup` uma vez.
 
 `wayfinder`, `implement-spec`, `triage`, `diagnose`, `maintain`, `audit-docs`, `improve-architecture` e `retro` entram quando os projetos piloto precisarem delas.
 
+## Feedback
+
+Uma skill fez algo errado, deixou passar alguma coisa ou poderia ter feito melhor? Abra uma issue com o template [Skill feedback](https://github.com/yuricoppe/keel/issues/new?template=skill-feedback.yml), uma por problema. Para não ter que reconstruir o que aconteceu, peça à própria sessão, no fim do trabalho: "resuma o que deu errado com a skill do keel nesta sessão, em formato de issue de feedback", e cole a resposta.
+
 ## Idiomas
 
 O texto das skills é em inglês. A documentação que elas geram em cada projeto usa o idioma definido no `setup` (padrão: pt-BR). Issues, PRs, commits e código ficam em inglês.
