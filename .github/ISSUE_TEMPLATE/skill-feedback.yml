@@ -1,0 +1,76 @@
+name: Skill feedback
+description: Something a keel skill did that it should not have, missed, or could do better.
+title: "[feedback] <skill>: <one line>"
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One issue per problem. Tip: at the end of a session, ask the agent "summarise what went wrong with the keel skill in this session, as a feedback issue" and paste its answer below.
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      description: The skill that misbehaved. If several did, pick the first one and name the others below.
+      options:
+        - setup
+        - guide
+        - docs-conventions
+        - grilling
+        - writing-for-agents
+        - grill
+        - research
+        - domain-modeling
+        - ux-modeling
+        - prototype
+        - to-spec
+        - to-tickets
+        - implement
+        - tdd
+        - design-to-code
+        - codebase-design
+        - code-review
+        - ux-review
+        - pr
+        - release
+        - wizard
+        - ux-round
+        - several or not sure
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Where
+      description: Project or repository, keel version (claude plugin details keel), and the phase or section you were in.
+      placeholder: contrast-lab, keel 0.1.1, setup section D (commands)
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What the agent did or produced. Quote the relevant part of the conversation or the file it wrote.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - blocks the flow
+        - gets in the way
+        - detail or taste
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Suggested change
+      description: Optional. How you would change the skill, if you already know.
