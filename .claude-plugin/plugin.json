@@ -1,0 +1,44 @@
+{
+  "name": "keel",
+  "version": "0.1.0",
+  "description": "Skills for building software from idea to deploy and maintenance, with UX and accessibility built into every phase: grilling, research, UX modeling, specs, tracer-bullet tickets, TDD, four-axis review, UX rounds and releases that promote the exact tested artifact.",
+  "author": {
+    "name": "yuricoppe",
+    "url": "https://github.com/yuricoppe"
+  },
+  "repository": "https://github.com/yuricoppe/keel",
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "ux",
+    "accessibility",
+    "tdd",
+    "code-review",
+    "grilling",
+    "release"
+  ],
+  "skills": [
+    "./skills/setup",
+    "./skills/guide",
+    "./skills/docs-conventions",
+    "./skills/grilling",
+    "./skills/writing-for-agents",
+    "./skills/grill",
+    "./skills/research",
+    "./skills/domain-modeling",
+    "./skills/ux-modeling",
+    "./skills/prototype",
+    "./skills/to-spec",
+    "./skills/to-tickets",
+    "./skills/implement",
+    "./skills/tdd",
+    "./skills/design-to-code",
+    "./skills/codebase-design",
+    "./skills/code-review",
+    "./skills/ux-review",
+    "./skills/pr",
+    "./skills/release",
+    "./skills/wizard",
+    "./skills/ux-round"
+  ]
+}
