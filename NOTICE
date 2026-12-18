@@ -1,0 +1,57 @@
+keel
+Copyright (c) 2026 yuricoppe
+Licensed under the MIT License (see LICENSE).
+
+This project includes and adapts material from third parties.
+
+------------------------------------------------------------------------
+mattpocock/skills
+https://github.com/mattpocock/skills
+
+Included verbatim (lightly adjusted where noted in the file):
+  skills/grilling/SKILL.md
+  skills/writing-for-agents/SKILL.md
+  skills/writing-for-agents/SKILL-MECHANICS.md
+  skills/codebase-design/SKILL.md, DEEPENING.md, DESIGN-IT-TWICE.md
+  skills/wizard/template.sh (one separator character changed to a hyphen)
+
+Adapted (structure, process and wording reused and changed):
+  skills/guide (from ask-matt and its PHASE-BOUNDARIES.md)
+  skills/domain-modeling (from domain-modeling, GLOSSARY-FORMAT.md, ADR-FORMAT.md)
+  skills/prototype (from prototype, UI.md, LOGIC.md)
+  skills/to-spec, skills/to-tickets, skills/implement
+  skills/tdd (from tdd, tests.md, mocking.md)
+  skills/code-review (from code-review, including the code smell baseline)
+  skills/pr (from pr, itself credited to Dex Horthy / HumanLayer "show-me")
+  skills/research, skills/wizard, skills/setup, skills/grill
+
+MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------
+Inspiration, no text copied
+
+The shared agent rules, the test keep rule and its categories, the pull
+request description order, the claims rules and the release process are
+written in our own words after the ideas in storytold/craft-contrib
+(https://github.com/storytold/craft-contrib), which publishes no licence.
+No text from that repository is included.

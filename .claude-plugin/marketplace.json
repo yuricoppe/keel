@@ -1,0 +1,18 @@
+{
+  "name": "keel",
+  "owner": {
+    "name": "yuricoppe",
+    "url": "https://github.com/yuricoppe"
+  },
+  "description": "keel: skills for building software from idea to deploy, with UX built in.",
+  "plugins": [
+    {
+      "name": "keel",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Idea to deploy and maintenance, with UX and accessibility in every phase.",
+      "category": "engineering",
+      "keywords": ["engineering", "ux", "accessibility", "tdd", "release"]
+    }
+  ]
+}
