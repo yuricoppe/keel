@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.1] - 2026-12-18
+
+### Corrigido
+- A versão do plugin agora fica só no `plugin.json`. Antes ela também aparecia no `marketplace.json`, e o Claude Code ignorava essa segunda cópia sem avisar.
+
 ## [0.1.0] - 2026-12-17
 
 ### Novo
