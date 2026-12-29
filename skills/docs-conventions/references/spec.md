@@ -45,6 +45,14 @@ Spec escrita em YYYY-MM-DD. Issue pai: #{N} (preenchido por to-tickets). Origem:
 
 **Microcopy:** {buttons, errors, empty states, confirmations, written to docs/ux/voice.md}
 
+**Design de interação:** one row per element or region, decided with the ux-modeling skill's `references/craft.md`:
+
+| Elemento | Prioridade | Quando aparece | Componente | Por quê |
+| --- | --- | --- | --- | --- |
+| {element} | {principal / secundário / sob demanda} | {sempre / sob condição: <condição> / quando pedido: <gatilho>} | {the component, from the craft table} | {what it rests on: persona, job, principle, craft section} |
+
+An icon-only control is named here with its tooltip text.
+
 ## Decisões de implementação
 
 - {Modules built or changed, their interfaces, schema changes, API contracts, architectural decisions, specific interactions. No file paths.}

@@ -18,4 +18,5 @@ jobs:
           python-version: "3.12"
       - run: python3 scripts/check.py
       - run: node --check skills/ux-review/scripts/inspect.cjs
+      - run: node --check skills/journey-review/scripts/capture.cjs && node --check skills/journey-review/scripts/journey.js
       - run: bash -n skills/wizard/template.sh

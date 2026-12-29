@@ -1,6 +1,6 @@
 ---
 name: ux-modeling
-description: Build and sharpen a product's UX model in docs/ux: personas, jobs, journeys, flows as state machines, screens, states and edge cases, with every design decision traced to what it rests on. Use when designing or changing how a product behaves for people, when filling or editing docs/ux, when a flow or screen needs its states worked out, or when another skill needs the state matrix or the edge-case catalog.
+description: Build and sharpen a product's UX model in docs/ux: personas, jobs, journeys, flows as state machines, screens, states and edge cases, with every design decision traced to what it rests on. Use when designing or changing how a product behaves for people, when filling or editing docs/ux, when a flow or screen needs its states worked out, or when another skill needs the state matrix, the edge-case catalog or the craft reference.
 ---
 
 # UX modeling
@@ -34,6 +34,10 @@ A flow is states, events and transitions, with what the screen shows in each sta
 ### Build the state matrix
 
 For each interactive element, decide which states its **role** needs, using the archetype table in [references/states.md](references/states.md). Do not list every universal state for every element: a static badge needs none, a submit button needs loading and disabled. The matrix goes into the spec's UX section and drives both design and tests.
+
+### Decide what shows, when, and as what
+
+For each element and region, decide its priority (principal, secondary, on demand), when it appears (always, on a condition, on request) and the component, using [references/craft.md](references/craft.md). Write the choice and its reason in the spec's interaction design table. "It is on the screen because it exists" is not a reason: every always-visible element earns its place against the view's one job.
 
 ### Accessibility is designed, not checked later
 

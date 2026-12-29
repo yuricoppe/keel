@@ -23,13 +23,14 @@ Call the Skill tool with "keel:docs-conventions" and use `references/spec.md` fr
 
 ### 2. Work out the UX section
 
-Call the Skill tool with "keel:ux-modeling" and use its `references/states.md`.
+Call the Skill tool with "keel:ux-modeling" and use its `references/states.md` and `references/craft.md`.
 
 - **Flows**: link the flow in `docs/ux/flows.md`, or write the new state machine inline (and add it to `flows.md` in the same change).
 - **State matrix**: one row per interactive element or region, with only the states its role needs, and where each state's design comes from. A state with no design source is marked `a desenhar`: that is a design task, and it must be settled before the slice that builds it.
 - **Edge cases**: walk the four categories of the catalog for this feature and write the expected behaviour of each case that applies.
 - **Accessibility**: the WAI-ARIA pattern for each complex widget, the keyboard path of the main task, the announcements, the non-drag alternatives.
 - **Microcopy**: the actual words, following `voice.md`.
+- **Interaction design**: for each element and region, priority, when it appears and the component, with the reason, from the ux-modeling skill's `references/craft.md`.
 
 Every line rests on something (persona, job, ADR, research, round, the owner's words in this conversation). What rests on nothing goes to "Notas" as open.
 

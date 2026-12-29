@@ -25,12 +25,14 @@ body:
         - prototype
         - to-spec
         - to-tickets
+        - design-direction
         - implement
         - tdd
         - design-to-code
         - codebase-design
         - code-review
         - ux-review
+        - journey-review
         - pr
         - release
         - wizard

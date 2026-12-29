@@ -75,5 +75,7 @@ Interface changes show each state they touch, before and after. Use the first so
 2. **The Playwright captures from CI**: the e2e run saves a screenshot of each state it reaches, uploaded as a workflow artifact. Link the run and the artifact, and list which capture shows which state. This is the normal source when previews are protected by a login, or when images cannot be attached from the command line.
 3. **Captures of a local production build**, labelled "local build, not preview", when no deployment exists yet.
 
+A pull request that changes a flow with two or more states adds a journey of the flow, before and after (the journey-review skill), as a CI or local artifact linked from the body.
+
 Share links or bypass secrets for a protected preview never go into a pull request, an issue or a log.
 

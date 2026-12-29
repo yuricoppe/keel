@@ -1,11 +1,11 @@
 ---
 name: ux-review
-description: Review an interface through four lenses, usability heuristics, accessibility against WCAG 2.2 AA, states and edge cases, and microcopy, on a running app, a Figma frame or screenshots, with exact contrast and target-size maths. Use for a UX review, usability or heuristic audit, accessibility or WCAG check, contrast check, "what's missing on this screen", empty or error states review, microcopy review, or when another skill needs the UX axis of a review.
+description: Review an interface through five lenses, usability heuristics, accessibility against WCAG 2.2 AA, states and edge cases, microcopy, and craft (hierarchy, what to hide, when things appear, component fit, density, identity), on a running app, a Figma frame or screenshots, with exact contrast and target-size maths. Use for a UX review, usability or heuristic audit, accessibility or WCAG check, contrast check, "what's missing on this screen", empty or error states review, microcopy or visual design critique, or when another skill needs the UX axis of a review.
 ---
 
 # UX review
 
-One review, four lenses, each with its own reference. It replaces separate heuristic, accessibility, states, edge-case and copy audits: one pass, one finding list, no duplicated rules.
+One review, five lenses, each with its own reference: one pass, one finding list, no duplicated rules. Four lenses check that the interface is correct; the fifth, craft, checks that it is considered.
 
 ## 1. Scope
 
@@ -29,6 +29,7 @@ Sweep each lens over the whole scope before moving to the next. Read each lens's
 2. **Accessibility**: [references/wcag.md](references/wcag.md). Contrast and target size are computed, never eyeballed: `python3 scripts/wcag.py contrast <fg> <bg> [--kind large|ui]`, `wcag.py target <w> <h>`, and `wcag.py suggest <fg> <bg>` for the nearest passing colour to propose as the fix.
 3. **States and edge cases**: call the Skill tool with "keel:ux-modeling" and use its `references/states.md`. Check each element against the states its role needs, and each flow against the four edge-case categories. In a repo, compare with the spec's state matrix: a listed state that is missing or unreachable is a finding.
 4. **Microcopy**: [references/copy.md](references/copy.md), against `docs/ux/voice.md` and `GLOSSARY.md`.
+5. **Craft**: the ux-modeling skill's `references/craft.md` (already loaded for lens 3). Judge hierarchy, what is hidden, when things appear, component fit, density and identity, against the spec's interaction design table when there is one. Name the smell, the section it comes from, and the better choice, with what it rests on (a persona, a principle). Craft findings are as concrete as the others: the element, its state, the viewport.
 
 Quality over volume, and completeness over brevity: record every real finding, never a generic one. Every finding points at a specific element in a specific state. A lens with nothing to report says so in one line (a mature design is where the second-order gaps hide, so look harder before concluding that).
 
