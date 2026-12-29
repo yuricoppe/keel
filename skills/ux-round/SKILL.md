@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 The loop that keeps the product honest after it meets its owner: the owner uses a build, says what bothered them, the analysis looks at the same build through the four lenses, and the design changes, or deliberately does not, with the reason written down.
 
-Call the Skill tool with "docs-conventions" and use `references/ux-round.md` from it. Write the round in the docs language.
+Call the Skill tool with "keel:docs-conventions" and use `references/ux-round.md` from it. Write the round in the docs language.
 
 ## 1. Pin the build and gather the evidence
 
@@ -26,7 +26,7 @@ For each point the owner raised, in their terms:
 
 ## 3. The analysis
 
-Call the Skill tool with "ux-review" on the same build, scoped to this round's area, through all four lenses. Keep only findings the owner did not already raise; they go to "O que a análise encontrou além disso" with their lens and severity.
+Call the Skill tool with "keel:ux-review" on the same build, scoped to this round's area, through all four lenses. Keep only findings the owner did not already raise; they go to "O que a análise encontrou além disso" with their lens and severity.
 
 ## 4. References
 
@@ -42,6 +42,6 @@ Present the round as a draft: the owner's points with cause and proposed change,
 - Owner decisions to `docs/OPEN-QUESTIONS.md` (decided by the owner, with the date and a link to the round).
 - New ideas to `docs/IDEAS.md` with origin `rodada N`.
 - Changes to the foundations (`flows.md`, `screens.md`, `voice.md` ...) in the same change, each pointing back to the round.
-- A hard-to-reverse decision becomes an ADR (call the Skill tool with "domain-modeling").
+- A hard-to-reverse decision becomes an ADR (call the Skill tool with "keel:domain-modeling").
 
-Commit on a `docs/ux-round-N` branch and open a pull request (call the Skill tool with "pr"). Then name the next step: the changes that are small and clear go to `/keel:to-tickets`; anything that needs design or a new flow goes to `/keel:grill` or `/keel:to-spec`.
+Commit on a `docs/ux-round-N` branch and open a pull request (call the Skill tool with "keel:pr"). Then name the next step: the changes that are small and clear go to `/keel:to-tickets`; anything that needs design or a new flow goes to `/keel:grill` or `/keel:to-spec`.

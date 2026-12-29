@@ -37,4 +37,4 @@ Tokens reach the code only through a **generated file** that is never edited by 
 
 ## 5. Compare against the source
 
-Run the build and capture each state at the spec's viewports: call the Skill tool with "ux-review" and use its capture script. Put each capture next to the design source's image for the same state and list the differences: layout, spacing, type, colour, missing states. Fix the ones that are defects; list the ones that are deliberate (a token that differs from a hard-coded Figma value, a state the design did not draw) in the pull request under "UX and accessibility". Differences are reported, never hidden.
+Run the build and capture each state at the spec's viewports: call the Skill tool with "keel:ux-review" and use its capture script. Put each capture next to the design source's image for the same state and list the differences: layout, spacing, type, colour, missing states. Fix the ones that are defects; list the ones that are deliberate (a token that differs from a hard-coded Figma value, a state the design did not draw) in the pull request under "UX and accessibility". Differences are reported, never hidden.

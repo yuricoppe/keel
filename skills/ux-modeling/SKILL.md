@@ -7,7 +7,7 @@ description: Build and sharpen a product's UX model in docs/ux: personas, jobs, 
 
 The UX counterpart of `domain-modeling`. Where that one keeps the project's **words** honest, this one keeps its **behaviour for people** honest: who it is for, what they are trying to get done, what every screen does in every state, and why.
 
-Call the Skill tool with "docs-conventions" for the formats (`references/ux-foundations.md` is the only source for the twelve files). Write in the docs language.
+Call the Skill tool with "keel:docs-conventions" for the formats (`references/ux-foundations.md` is the only source for the twelve files). Write in the docs language.
 
 ## The pending markers are the frontier
 
@@ -45,4 +45,4 @@ Stress-test with specific people in specific situations: "Marina uploads a 2 GB 
 
 ### Update docs/ux inline
 
-When a section is settled, write it there and then, in the right file. Do not batch. When a decision is hard to reverse, surprising and a real trade-off, call the Skill tool with "domain-modeling" to record it as an ADR.
+When a section is settled, write it there and then, in the right file. Do not batch. When a decision is hard to reverse, surprising and a real trade-off, call the Skill tool with "keel:domain-modeling" to record it as an ADR.

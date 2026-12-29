@@ -9,8 +9,7 @@ Checks:
   - .claude-plugin/plugin.json lists exactly the skill folders and holds the
     only version; the marketplace entry declares none
   - the feedback issue form offers exactly those skills
-  - "Call the Skill tool with "x"" only names model-invoked skills: keel's own,
-    or an allowed external one
+  - Skill tool calls name "keel:<model-invoked skill>" or an allowed external one
   - relative Markdown links resolve
   - no middle dot (U+00B7) anywhere
   - the scripts' unit tests pass
@@ -100,18 +99,24 @@ def check_manifest():
 
 
 def check_skill_calls(user_invoked, model_invoked):
-    pattern = re.compile(r'Skill tool (?:\w+ )*?with "([^"]+)"|for "([^"]+)"(?:, "([^"]+)")?(?:,? and "([^"]+)")?')
-    call_line = re.compile(r"Skill tool")
+    """Every Skill tool call names keel:<model-invoked skill> or an allowed
+    external skill. Unqualified names collide with other installed plugins."""
+    quoted = re.compile(r'["\']([A-Za-z][\w:-]*)["\']')
     for md in SKILLS.rglob("*.md"):
         for n, line in enumerate(md.read_text(encoding="utf-8").split("\n"), 1):
-            if not call_line.search(line):
+            if "Skill tool" not in line:
                 continue
-            names = [g for m in pattern.finditer(line) for g in m.groups() if g]
-            for name in names:
-                if name in user_invoked:
-                    err(f"{md.relative_to(ROOT)}:{n}: calls user-invoked skill '{name}' through the Skill tool")
-                elif name not in model_invoked and name not in EXTERNAL_SKILLS:
-                    err(f"{md.relative_to(ROOT)}:{n}: calls unknown skill '{name}'")
+            for name in quoted.findall(line):
+                if name in EXTERNAL_SKILLS:
+                    continue
+                if name.startswith("keel:"):
+                    bare = name[5:]
+                    if bare in user_invoked:
+                        err(f"{md.relative_to(ROOT)}:{n}: calls user-invoked skill '{name}' through the Skill tool")
+                    elif bare not in model_invoked:
+                        err(f"{md.relative_to(ROOT)}:{n}: calls unknown skill '{name}'")
+                elif name in user_invoked or name in model_invoked:
+                    err(f"{md.relative_to(ROOT)}:{n}: unqualified skill name '{name}'; write 'keel:{name}'")
 
 
 def check_links():

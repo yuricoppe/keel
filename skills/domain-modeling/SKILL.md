@@ -9,7 +9,7 @@ Adapted from mattpocock/skills `domain-modeling` (MIT).
 
 Actively build the project's language as you design: challenge terms, invent edge-case scenarios, and write the glossary and the decisions down the moment they crystallise. Merely *reading* `GLOSSARY.md` for vocabulary is not this skill; this skill is for when the model is changing.
 
-Call the Skill tool with "docs-conventions" for the formats: `references/glossary.md` and `references/adr.md` there are the only source. Write in the docs language from `AGENTS.md`.
+Call the Skill tool with "keel:docs-conventions" for the formats: `references/glossary.md` and `references/adr.md` there are the only source. Write in the docs language from `AGENTS.md`.
 
 ## During the session
 

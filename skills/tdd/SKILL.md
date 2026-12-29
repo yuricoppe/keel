@@ -25,7 +25,7 @@ If you cannot write all three, do not write the test. [testing-rules.md](testing
 
 ## Seams: where tests go
 
-A **seam** is the public boundary you test at. **Test only at pre-agreed seams**: the spec names them; if it does not, propose them to the owner with one line each on what they catch and miss, and wait. When the shape of an interface is itself in question, call the Skill tool with "codebase-design".
+A **seam** is the public boundary you test at. **Test only at pre-agreed seams**: the spec names them; if it does not, propose them to the owner with one line each on what they catch and miss, and wait. When the shape of an interface is itself in question, call the Skill tool with "keel:codebase-design".
 
 ## Interface tests
 

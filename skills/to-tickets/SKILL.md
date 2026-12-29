@@ -72,4 +72,4 @@ Avoid file paths and code snippets: they go stale. A prototype snippet that enco
 
 ## 5. Roadmap and ideas
 
-In the same change, add one row per slice to `docs/ROADMAP.md` (number, slice, "passa a conseguir", depends on, issue link; no status column), update the spec's "Issue pai", and set the idea's state in `docs/IDEAS.md` to the slice numbers. Commit on the docs branch, push it, and open a pull request for the docs (call the Skill tool with "pr"). Tell the owner the frontier: the tickets with no open blockers, ready for `/keel:implement #N`.
+In the same change, add one row per slice to `docs/ROADMAP.md` (number, slice, "passa a conseguir", depends on, issue link; no status column), update the spec's "Issue pai", and set the idea's state in `docs/IDEAS.md` to the slice numbers. Commit on the docs branch, push it, and open a pull request for the docs (call the Skill tool with "keel:pr"). Tell the owner the frontier: the tickets with no open blockers, ready for `/keel:implement #N`.

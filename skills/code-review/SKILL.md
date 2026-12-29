@@ -37,7 +37,7 @@ Issue all calls in one go, in the foreground, and wait for all four. Each prompt
 
 **Spec.** The issue and spec contents. Brief: "Report (a) requirements asked for that are missing or partial, (b) behaviour in the diff nobody asked for, (c) requirements that look implemented but wrongly. Quote the spec line for each. Check the acceptance criteria one by one, including the states, edge cases and accessibility criteria."
 
-**UX.** The running build's URL, the spec's UX section and the `docs/ux/` files, pasted. Brief: "Call the Skill tool with 'ux-review' and review the states, flows and screens this diff touches, through all four lenses, on the running build. Check every row of the state matrix the ticket builds is reachable and matches its design source. Report findings with lens, element, state and severity."
+**UX.** The running build's URL, the spec's UX section and the `docs/ux/` files, pasted. Brief: "Call the Skill tool with 'keel:ux-review' and review the states, flows and screens this diff touches, through all four lenses, on the running build. Check every row of the state matrix the ticket builds is reachable and matches its design source. Report findings with lens, element, state and severity."
 
 **Security.** [security.md](security.md) pasted in full. Brief: "Review the diff against the checklist. Report each finding with the file and hunk, what an attacker could do, and severity. Say which checklist areas did not apply."
 

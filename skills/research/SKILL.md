@@ -14,7 +14,7 @@ Start a **background agent** with a fresh context window to do the reading, so t
 1. **The decision** this research serves, in one sentence. Research gathers facts for a decision; it does not make it.
 2. **The questions**, numbered, each narrow enough to answer with sourced facts.
 3. **Where to save**: `docs/research/<slug>.md` in the repository (slug in the docs language). Outside a repository, return the document as the agent's final answer instead.
-4. **The format**: paste the template and rules from the docs-conventions skill's `references/research.md` into the brief in full. Call the Skill tool with "docs-conventions" to get them; the subagent cannot.
+4. **The format**: paste the template and rules from the docs-conventions skill's `references/research.md` into the brief in full. Call the Skill tool with "keel:docs-conventions" to get them; the subagent cannot.
 5. **Docs language** from `AGENTS.md`.
 6. **The rules that matter most**, restated:
    - Primary sources: official docs, source code, specifications, first-party APIs, the product itself. Follow every claim to the source that owns it.

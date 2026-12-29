@@ -10,7 +10,7 @@ Adapted from mattpocock/skills `to-spec` (MIT).
 
 Synthesize what the conversation and the repository already know into `docs/specs/<slug>.md`. Do **not** interview the owner: the grilling already happened. Where something is missing, write it under "Notas" as an open question (ask mode) or as a recorded assumption (assume mode), never as an invented decision.
 
-Call the Skill tool with "docs-conventions" and use `references/spec.md` from it. Write in the docs language.
+Call the Skill tool with "keel:docs-conventions" and use `references/spec.md` from it. Write in the docs language.
 
 ## Process
 
@@ -23,7 +23,7 @@ Call the Skill tool with "docs-conventions" and use `references/spec.md` from it
 
 ### 2. Work out the UX section
 
-Call the Skill tool with "ux-modeling" and use its `references/states.md`.
+Call the Skill tool with "keel:ux-modeling" and use its `references/states.md`.
 
 - **Flows**: link the flow in `docs/ux/flows.md`, or write the new state machine inline (and add it to `flows.md` in the same change).
 - **State matrix**: one row per interactive element or region, with only the states its role needs, and where each state's design comes from. A state with no design source is marked `a desenhar`: that is a design task, and it must be settled before the slice that builds it.
@@ -35,7 +35,7 @@ Every line rests on something (persona, job, ADR, research, round, the owner's w
 
 ### 3. Sketch the seams
 
-Propose where the feature will be tested: existing seams first, the highest seam possible, as few as possible (ideally one), each with one line on what it catches and what it misses. UI states and keyboard paths that need an end-to-end test are named here too. Call the Skill tool with "codebase-design" if the shape of an interface is itself in question.
+Propose where the feature will be tested: existing seams first, the highest seam possible, as few as possible (ideally one), each with one line on what it catches and what it misses. UI states and keyboard paths that need an end-to-end test are named here too. Call the Skill tool with "keel:codebase-design" if the shape of an interface is itself in question.
 
 Check with the owner that the seams match their expectations. This is the only question this skill asks.
 

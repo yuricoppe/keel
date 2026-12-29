@@ -27,7 +27,7 @@ Sweep each lens over the whole scope before moving to the next. Read each lens's
 
 1. **Heuristics**: [references/heuristics.md](references/heuristics.md).
 2. **Accessibility**: [references/wcag.md](references/wcag.md). Contrast and target size are computed, never eyeballed: `python3 scripts/wcag.py contrast <fg> <bg> [--kind large|ui]`, `wcag.py target <w> <h>`, and `wcag.py suggest <fg> <bg>` for the nearest passing colour to propose as the fix.
-3. **States and edge cases**: call the Skill tool with "ux-modeling" and use its `references/states.md`. Check each element against the states its role needs, and each flow against the four edge-case categories. In a repo, compare with the spec's state matrix: a listed state that is missing or unreachable is a finding.
+3. **States and edge cases**: call the Skill tool with "keel:ux-modeling" and use its `references/states.md`. Check each element against the states its role needs, and each flow against the four edge-case categories. In a repo, compare with the spec's state matrix: a listed state that is missing or unreachable is a finding.
 4. **Microcopy**: [references/copy.md](references/copy.md), against `docs/ux/voice.md` and `GLOSSARY.md`.
 
 Quality over volume, and completeness over brevity: record every real finding, never a generic one. Every finding points at a specific element in a specific state. A lens with nothing to report says so in one line (a mature design is where the second-order gaps hide, so look harder before concluding that).

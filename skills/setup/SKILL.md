@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Scaffold what every other keel skill assumes. Explore first, present what you found, ask the open sections one at a time, show the drafts, then write. Adapted in part from mattpocock/skills `setup-matt-pocock-skills` (MIT).
 
-Call the Skill tool with "docs-conventions" before writing any doc: it holds the layout and every format.
+Call the Skill tool with "keel:docs-conventions" before writing any doc: it holds the layout and every format.
 
 ## 1. Explore
 
@@ -67,7 +67,7 @@ Work on a branch (`chore/keel-setup`), never on the default branch. In an empty 
 4. **GitHub files** from `templates/github/`: `ci.yml`, `pull_request_template.md`, `dependabot.yml` (only the ecosystems in use), and with public contributions the two issue forms. Contribution files in the docs language: `CONTRIBUTING.md` and `SECURITY.md` from `templates/`.
 5. **.gitattributes** with `* text=auto eol=lf`, so hashes and fixtures agree on every OS.
 6. **Labels** (GitHub only), created if missing: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`, `ux`, `accessibility`, `security`.
-7. Commit, push the branch, open a pull request (call the Skill tool with "pr" for its body). The owner merges.
+7. Commit, push the branch, open a pull request (call the Skill tool with "keel:pr" for its body). The owner merges.
 
 ## 5. Repository settings (ask first, each one)
 
@@ -77,7 +77,7 @@ These change the repository, not a file, so each needs the owner's explicit yes.
 - **Private vulnerability reporting** on (public repos).
 - **Secret scanning and push protection** on.
 - **Dependabot alerts and security updates** on.
-- **Vercel**: installing the Vercel GitHub app and linking the project is the owner's step. Call the Skill tool with "wizard" to walk them through it, including making sure a push to the default branch does not reach users by itself (release promotes a tested deployment instead; see the release skill's `references/vercel.md`).
+- **Vercel**: installing the Vercel GitHub app and linking the project is the owner's step. Call the Skill tool with "keel:wizard" to walk them through it, including making sure a push to the default branch does not reach users by itself (release promotes a tested deployment instead; see the release skill's `references/vercel.md`).
 
 ## 6. Done
 
