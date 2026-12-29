@@ -51,3 +51,7 @@ For the Security axis. Each area: what to look for in the diff. Report what an a
 - Third-party scripts added to pages.
 - `target="_blank"` links to untrusted URLs without `rel="noopener"`.
 - Sensitive data in `localStorage` or in URLs.
+
+## Trade-offs to name, not to decide silently
+
+- **A strict Content Security Policy against a host's preview tooling.** `default-src 'self'` is right for production, and it blocks preview toolbars and comment overlays some hosts inject (the Vercel Toolbar, for one). Name the trade-off in the finding and the two ways out: a CSP header scoped to production only, or a strict CSP everywhere and no toolbar on previews. The owner picks.

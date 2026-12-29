@@ -28,7 +28,7 @@ Fixes #N.            (or "Part of #N." and what is left)
 
 **First line.** The user's gain, not the code's ("Fees show before the pay button", not "Refactor FeeCard").
 
-**Fixes / Part of.** `Fixes #N` only when the pull request completes the whole issue.
+**Fixes / Part of.** `Fixes #N` when the pull request completes the whole issue. Evidence that exists as a CI artifact counts as complete; images that could not be attached do not keep the issue open.
 
 **What the user saw.** The problem or missing capability, as the user met it. For a feature: what they could not do.
 
@@ -51,14 +51,14 @@ Fixes #N.            (or "Part of #N." and what is left)
 
 **UX and accessibility.** For interface changes:
 
-- Before and after for each state the change touches, from the preview deployment of this branch. Screenshots are best; if you cannot attach images, link the preview URL with the path and state, and the CI artifact with the Playwright captures, and say so.
+- Before and after for each state the change touches, by the evidence rule below.
 - The states built (the rows of the state matrix) and how each was reached.
 - The keyboard path checked, what the accessibility tree and axe checks covered, and anything that still needs a person with assistive technology (say so plainly when the change builds custom accessibility).
 - Differences from the design source, and which are deliberate.
 
 Write "No interface change." otherwise.
 
-**Verification.** What ran and where (local, CI, preview), and what did not run and why. A check that did not run is never reported as passed.
+**Verification.** What ran and where (local, CI, preview), and what did not run and why. A check that did not run is never reported as passed. Name the review that ran: which code-review axes, or a self-review and why.
 
 **Merge danger.**
 
@@ -66,3 +66,14 @@ Write "No interface change." otherwise.
 - **Blast radius**: one word, then what could break: layout shift, consumers of an API, mobile, assistive technology users, data.
 
 Last, list any departure from a SHOULD rule in `AGENTS.md` with the reason, and any assumption recorded in `docs/OPEN-QUESTIONS.md` during the work.
+
+## Evidence rule
+
+Interface changes show each state they touch, before and after. Use the first source available, and say which:
+
+1. **Screenshots from the preview deployment** of this branch, attached to the body.
+2. **The Playwright captures from CI**: the e2e run saves a screenshot of each state it reaches, uploaded as a workflow artifact. Link the run and the artifact, and list which capture shows which state. This is the normal source when previews are protected by a login, or when images cannot be attached from the command line.
+3. **Captures of a local production build**, labelled "local build, not preview", when no deployment exists yet.
+
+Share links or bypass secrets for a protected preview never go into a pull request, an issue or a log.
+

@@ -15,7 +15,7 @@ One review, four lenses, each with its own reference. It replaces separate heuri
 
 ## 2. Collect evidence
 
-**Running app** (a preview deployment or a local build). For each state, run [scripts/inspect.cjs](scripts/inspect.cjs) with a `--setup` module that drives the page into that state (fill a form, route a request to fail, go offline with `page.context().setOffline(true)`). It writes the screenshot, the accessibility tree, the keyboard walk, the axe results and the small targets per viewport. Read its header for installation; `--browser` uses an installed Chrome. Also capture with `--reduced-motion`, and at 320 px wide for reflow, when the scope includes layout.
+**Running app** (a preview deployment or a local build). For each state, run [scripts/inspect.cjs](scripts/inspect.cjs) with a `--setup` module that drives the page into that state (fill a form, route a request to fail, go offline with `page.context().setOffline(true)`). It writes the screenshot, the accessibility tree, the keyboard walk, the axe results and the small targets per viewport. Read its header for installation; `--browser` uses an installed Chrome. A protected deployment is reached with `--header` (a protection-bypass header from the environment) or `--storage-state` (a saved session), never with the secret written in a file the repo tracks. Also capture with `--reduced-motion`, and at 320 px wide for reflow, when the scope includes layout.
 
 **Figma.** Load Figma's design-to-code skill first (call the Skill tool with "figma-design-to-code" under the prefix the Figma plugin or server installed). Then read only: `get_screenshot` per state, `get_design_context` and `get_metadata` (structure, layer order as a proxy for reading order, sizes of clickable areas, not of the glyph inside), `get_variable_defs` (exact colours). Never write to the file, not even an annotation, unless the owner asks for that change explicitly.
 
@@ -49,6 +49,7 @@ Then: **What works** (one to three points), and **Not checked** (what the input 
 
 - **Inside `code-review`**: return the findings as the UX axis report, in English.
 - **Inside `ux-round`**: return them to the round; it writes them into its table.
+- **Inside `release`**: return them to the release record; each medium or low finding also becomes an issue.
 - **In a repo, on its own**: write `docs/audits/YYYY-MM-DD-ux-<slug>.md` in the docs language, using the audit header from the docs-conventions skill (`references/audit.md`) and the finding format above, and tell the owner the high findings in the reply.
 - **Outside a repo** (client work on Figma or screenshots): deliver a document the owner can edit and export to Word or PDF, in the language of the conversation: a summary (what was reviewed, the verdict in two or three sentences), findings by severity, what works, not checked, method. If the session offers a docs artifact, use it; otherwise write a Markdown file and send it.
 - **Annotations in Figma** only when the owner asks, for that file, after showing what will be added.
