@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Adapted from mattpocock/skills `to-spec` (MIT).
 
-Synthesize what the conversation and the repository already know into `docs/specs/<slug>.md`. Do **not** interview the owner: the grilling already happened. Where something is missing, write it under "Notas" as an open question (ask mode) or as a recorded assumption (assume mode), never as an invented decision.
+Synthesize what the conversation and the repository already know into `docs/specs/<slug>.md`. Do **not** interview the owner: the grilling already happened. The one exception is step 4. Where something is missing, write it under "Notas" as an open question (ask mode) or as a recorded assumption (assume mode), never as an invented decision.
 
 Call the Skill tool with "keel:docs-conventions" and use `references/spec.md` from it. Write in the docs language.
 
@@ -37,9 +37,15 @@ Every line rests on something (persona, job, ADR, research, round, the owner's w
 
 Propose where the feature will be tested: existing seams first, the highest seam possible, as few as possible (ideally one), each with one line on what it catches and what it misses. UI states and keyboard paths that need an end-to-end test are named here too. Call the Skill tool with "keel:codebase-design" if the shape of an interface is itself in question.
 
-Check with the owner that the seams match their expectations. This is the only question this skill asks.
+When a seam relies on infrastructure that does not exist yet (a scheduled job, a fixture service, a deployment), list it under "Precisa de" instead of describing it as if it existed; `to-tickets` turns each one into an enabling ticket.
 
-### 4. Write and commit
+### 4. Settle what was deferred here
+
+Collect every `> Pendente (to-spec): ...` marker and every `proposed` ADR the grill left for this spec. For each, propose an answer with its reason. Hard-to-reverse ones become ADRs (call the Skill tool with "keel:domain-modeling").
+
+Put the seams and these decisions to the owner **together, in one round**: they are the only questions this skill asks. In assume mode, decide the deferred ones yourself and record them in `docs/OPEN-QUESTIONS.md`; the seams still go to the owner. Then write each answer where it belongs, traced `[dono: YYYY-MM-DD]`, replacing its marker.
+
+### 5. Write and commit
 
 Write `docs/specs/<slug>.md`. Update `docs/ux/flows.md` or `screens.md` if the spec added a flow or screen, and `docs/IDEAS.md` (the idea's state becomes `spec: <slug>`). Commit on the current docs branch, or on `docs/spec-<slug>` if there is none, with an English message.
 

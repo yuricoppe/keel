@@ -29,7 +29,7 @@ Start a **background agent** with a fresh context window to do the reading, so t
 When the question is how another product solves a job, add to the brief:
 
 - the screens or flow to study, **in the order the user meets them** (confirm the order with the owner before starting if it is not clear);
-- this project's `docs/ux/personas.md` and `docs/ux/jobs.md` (paste the relevant parts), so opportunities tie to real personas and jobs;
+- this project's `docs/ux/personas.md` and `docs/ux/jobs.md` (paste the relevant parts), so opportunities tie to real personas and jobs; if they are still pending markers, say so, and have the doc label its persona and job names as provisional;
 - the teardown sections from `references/research.md`;
 - the clean-room rule: describe behaviour in your own words, copy no text, assets or code from the other product.
 

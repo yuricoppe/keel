@@ -35,15 +35,17 @@ For interface work, the spec's state matrix and accessibility section are the sp
 - The keyboard path of the main task is a test: tab order, activation, Escape returning focus, focus never lost or trapped.
 - Names, roles and states come from the accessibility tree (Playwright `getByRole` locators, `toMatchAriaSnapshot`), not from CSS selectors.
 - An automated accessibility scan (axe) runs on each state the test reaches. It catches some problems, not all: it never replaces the keyboard test.
+- A test that drives a timer behind a CSS transition emulates reduced motion (`emulateMedia({ reducedMotion: 'reduce' })`): fake clocks drive timers, not transitions. One separate test checks the transition itself.
 - Visual checks assert relations ("the error is visible", "the label is not truncated at 200% text"), not pixel-exact snapshots of our own design choices.
 
 ## Hostile input
 
-Parsers, decoders and request handlers must return an error on any input, never crash or hang. Each one gets a sweep of damaged inputs (truncated, bit-flipped, oversized, wrong type), run under a case budget so pull requests run a fraction and a scheduled job runs all. A crash fix adds the crashing input to the sweep.
+Parsers, decoders and request handlers must return an error on any input, never crash or hang. Each one gets a sweep of damaged inputs (truncated, bit-flipped, oversized, wrong type), run under a case budget so pull requests run a fraction and a scheduled job runs all. The budget is an environment variable the test reads (`<AREA>_CASES`), with a small default and a clear error when it cannot be parsed, never a silent fallback; the scheduled workflow that sets it to the full count is an enabling ticket of its own. A crash fix adds the crashing input to the sweep.
 
 ## Rules of the loop
 
-- **Red before green.** Write the failing test, watch it fail for the right reason, then write only enough code to pass.
+- **Red before green.** Write the failing test, watch it fail for the right reason, then write only enough code to pass. Leave the red visible: commit the failing test on its own (`test: ... (red)`), or name the failure you saw in the pull request's Test section.
+- **Already green?** A test for behaviour that already exists cannot start red. Break the property it guards on purpose (remove the attribute, change the boundary, swap the unit), watch the test fail, restore, and say in the pull request what you broke.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle. Writing all tests first tests imagined behaviour.
 - **A bug fix starts with a test that fails on the bug**, unless the fix is a few lines with at most one branch that a reviewer can verify by reading.
 - **Never weaken a test to pass.** No deleting, skipping, loosening or ignoring. A flaky test gets an issue with the failing log; it is never rerun until it passes.
