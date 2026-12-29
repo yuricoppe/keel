@@ -2,7 +2,7 @@
 
 Adapted from the spec template in mattpocock/skills `to-spec` (MIT), with a UX section added.
 
-One feature per spec. The spec says **what** and **why**; it never carries status (that lives in the issues) and never names file paths or pastes code, which go stale. Exception: a prototype snippet that encodes a decision more precisely than prose (a state machine, a reducer, a schema) may be inlined, trimmed to the decision, and marked as coming from the prototype.
+One feature per spec. The spec says **what** and **why**; it never carries status (that lives in the issues) and never names source-code paths or pastes code, which go stale. Links to docs are fine. Exception: a prototype snippet that encodes a decision more precisely than prose (a state machine, a reducer, a schema) may be inlined, trimmed to the decision, and marked as coming from the prototype.
 
 ## Template
 
@@ -52,6 +52,7 @@ Spec escrita em YYYY-MM-DD. Issue pai: #{N} (preenchido por to-tickets). Origem:
 ## Seams e testes
 
 - **Seams:** {the public interfaces tests will go through, each with one line on what it catches and what it misses. Prefer existing seams; the highest seam possible; ideally one.}
+- **Precisa de:** {infrastructure a seam relies on that does not exist yet (a scheduled job, a fixture service); each becomes an enabling ticket in to-tickets}
 - **O que torna um teste bom aqui:** {behaviour through the seam, not implementation}
 - **Testes de UI:** {the states and keyboard paths that get an end-to-end test}
 - **Referências:** {similar tests that already exist}

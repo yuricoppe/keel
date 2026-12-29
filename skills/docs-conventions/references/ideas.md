@@ -25,6 +25,6 @@ Origens: **dono** (pedido do dono), **rodada N** ([link](./ux/rounds/...)), **pe
 ## Rules
 
 - IDs are `I-NN`, never reused, numbered across the whole file (not per area).
-- **Estado** is one of: `slice N (#issue)`, `anotada` (kept, no slice yet), `descartada: {reason}`, `anotada (depende de I-NN)`.
+- **Estado** is one of: `anotada` (kept, nothing decided), `anotada (depende de I-NN)`, `decidida: {link}` (already decided in a doc, no slice yet), `spec: {slug}` (in a spec, not yet cut), `slice N (#issue)`, `descartada: {reason}`.
 - When an idea is executed or dropped, update its state in the same change that does it.
 - Duplicate ideas are merged into the older ID; the newer row is removed and its origin added to the older one.

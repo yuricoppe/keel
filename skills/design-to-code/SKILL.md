@@ -25,7 +25,10 @@ Software here can be designed with or without Figma. This skill takes whatever t
 
 ## 3. Tokens
 
-Tokens reach the code only through a **generated file** that is never edited by hand. The source of truth is the design system (Figma variables exported to a committed file, or the token source the project names). If a value you need is not a token, that is a finding: use the nearest token and record the gap, or ask. A hard-coded colour, size or spacing in a component is a defect.
+Tokens reach the code only through a **generated file** that is never edited by hand. The source of truth is the design system:
+
+- **An export** (Figma variables to a committed JSON): commit both the export and the generated file; CI regenerates and fails on any difference.
+- **Tokens written in code** (no design file): commit the token source; the generated file is gitignored and produced by the `dev` and `build` pre-scripts. If a value you need is not a token, that is a finding: use the nearest token and record the gap, or ask. A hard-coded colour, size or spacing in a component is a defect.
 
 ## 4. Build
 
@@ -37,4 +40,4 @@ Tokens reach the code only through a **generated file** that is never edited by 
 
 ## 5. Compare against the source
 
-Run the build and capture each state at the spec's viewports: call the Skill tool with "ux-review" and use its capture script. Put each capture next to the design source's image for the same state and list the differences: layout, spacing, type, colour, missing states. Fix the ones that are defects; list the ones that are deliberate (a token that differs from a hard-coded Figma value, a state the design did not draw) in the pull request under "UX and accessibility". Differences are reported, never hidden.
+Run the build and capture each state at the spec's viewports: call the Skill tool with "keel:ux-review" and use its capture script. Serve the build on a free port and stop the server when done. Put each capture next to the design source's image for the same state and list the differences: layout, spacing, type, colour, missing states. With design source **none**, compare against the spec instead: every state-matrix row is reachable and looks as described, and every string matches the spec's microcopy. Fix the ones that are defects; list the ones that are deliberate (a token that differs from a hard-coded Figma value, a state the design did not draw) in the pull request under "UX and accessibility". Differences are reported, never hidden.

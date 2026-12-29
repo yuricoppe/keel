@@ -21,6 +21,8 @@ A UI prototype is much easier to judge when it's **butting up against the rest o
 
 The route already exists. Variants are rendered **on the same route**, gated by a `?variant=` URL search param. The existing data fetching, params, and auth all stay. Only the rendering swaps. This is the default; pick it unless there's a specific reason not to.
 
+Check first whether the page rewrites its own address (a `replaceState` that keeps a shareable link current). If it does, it will drop `?variant=` on every edit: switch variants with state the page does not own instead, a `#variant=` hash or local state on the switcher.
+
 If the prototype is for something that doesn't yet have a page but *would naturally live inside one* (a new section of the dashboard, a new card on the settings screen, a new step in an existing flow), it's still sub-shape A. Mount the variants inside the host page.
 
 ### Sub-shape B: a new page (last resort)

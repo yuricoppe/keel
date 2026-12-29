@@ -10,8 +10,10 @@
  *   <vp>-targets.json     interactive elements smaller than 24x24 CSS px
  * and summary.json with the counts.
  *
- * It needs `playwright` and `@axe-core/playwright`. Run it from a project that
- * has them, or install them once somewhere and point NODE_PATH there:
+ * It needs `playwright` and `@axe-core/playwright`. Run it from the root of a
+ * project that has them as dependencies (npm, pnpm or yarn: they are resolved
+ * from the current directory), or install them once somewhere and point
+ * NODE_PATH there:
  *   npm i --prefix ~/.keel-inspect playwright @axe-core/playwright
  *   npx --prefix ~/.keel-inspect playwright install chromium
  *   NODE_PATH=~/.keel-inspect/node_modules node inspect.cjs --url http://localhost:5173
@@ -28,6 +30,11 @@
  *   --dark                        emulate prefers-color-scheme: dark
  *   --browser <path>              use an installed Chrome or Chromium instead of
  *                                 Playwright's download (also: KEEL_BROWSER env var)
+ *   --storage-state <file>        start with a saved session (cookies, storage),
+ *                                 e.g. for a deployment behind a login
+ *   --header <name>=<ENV_VAR>     send a header whose value is read from an environment
+ *                                 variable, e.g. x-vercel-protection-bypass=VERCEL_AUTOMATION_BYPASS_SECRET;
+ *                                 repeatable; the value is never printed
  */
 'use strict';
 
@@ -36,9 +43,16 @@ const path = require('node:path');
 
 function parseArgs(argv) {
   const args = { out: 'ux-evidence', viewports: '375x812,1280x800', tabs: 30 };
+  args.headers = {};
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--reduced-motion') args.reducedMotion = true;
+    if (a === '--header') {
+      const [name, envVar] = String(argv[++i]).split('=');
+      if (!name || !envVar || process.env[envVar] === undefined) {
+        throw new Error(`--header needs <name>=<ENV_VAR> with ENV_VAR set (got ${name}=${envVar})`);
+      }
+      args.headers[name] = process.env[envVar];
+    } else if (a === '--reduced-motion') args.reducedMotion = true;
     else if (a === '--dark') args.dark = true;
     else if (a.startsWith('--')) args[a.slice(2)] = argv[++i];
   }
@@ -124,8 +138,15 @@ async function smallTargets(page) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const { chromium } = require('playwright');
-  const { default: AxeBuilder } = require('@axe-core/playwright');
+  // Resolve from the project in the current directory first (works with pnpm's
+  // layout), then from NODE_PATH or this script's own location.
+  const { createRequire } = require('node:module');
+  const fromProject = createRequire(path.join(process.cwd(), 'package.json'));
+  const load = (name) => {
+    try { return fromProject(name); } catch { return require(name); }
+  };
+  const { chromium } = load('playwright');
+  const { default: AxeBuilder } = load('@axe-core/playwright');
   const setup = args.setup ? require(path.resolve(args.setup)) : null;
   fs.mkdirSync(args.out, { recursive: true });
 
@@ -138,6 +159,8 @@ async function main() {
         viewport: { width: vp.width, height: vp.height },
         reducedMotion: args.reducedMotion ? 'reduce' : 'no-preference',
         colorScheme: args.dark ? 'dark' : 'light',
+        storageState: args['storage-state'] || undefined,
+        extraHTTPHeaders: args.headers,
       });
       const page = await context.newPage();
       await page.goto(args.url, { waitUntil: 'networkidle' });

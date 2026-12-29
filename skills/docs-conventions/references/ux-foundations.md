@@ -8,11 +8,18 @@ Twelve files that hold what the product is for and how it should behave for peop
 > Pendente: {the question whose answer fills this section}
 ```
 
-One marker per unanswered section, written in the docs language. `ux-modeling` treats every marker as an open branch of the design tree. Replacing a marker with content is how a section gets written; deleting one without content is not allowed.
+One marker per unanswered section, written in the docs language. `ux-modeling` treats every marker as an open branch of the design tree. Replacing a marker with content is how a section gets written; a marker leaves only by being replaced.
+
+- **Deferred marker.** A section deliberately left for a later skill names it: `> Pendente (to-spec): {question}`. That skill settles it (see `to-spec`), and nothing earlier asks it again.
+- **Open-ended marker** ("quais outros princípios?"). Once the section has content, the marker becomes a narrower question, or closes when the owner says the list is complete for now.
 
 ## Traceability
 
-Every decision in these files names what it rests on, in brackets at the end of the line: `[persona: Marina]`, `[job: J2]`, `[ADR 0004]`, `[research: fees-2026]`, `[round 3]`. A decision with nothing to rest on is an assumption: it goes to `docs/OPEN-QUESTIONS.md` and the line links there.
+Every decision in these files names what it rests on, in the bracket forms of the docs-conventions skill's Traceability rule, `[dono: YYYY-MM-DD]` included.
+
+## The weight decides the files
+
+A `light` project keeps 5 of the files below and folds three others into them as sections (see Project weight in the docs-conventions skill): jobs go into `personas.md`, the screen table into `flows.md`, the definition of done into `accessibility.md`. `standard` and `full` projects keep all 12.
 
 ## The files
 
@@ -57,6 +64,8 @@ Casos de borda considerados: {list, from the edge-case catalog in ux-modeling}
 ```
 
 The unhappy states (empty, loading, partial, error, offline, expired session, limit reached, concurrent change) are part of the flow, not an appendix.
+
+A flow that starts from or returns to another flow's state names it as `F1:Pronto` in the De or Para column, and says so in a line under the heading: `Entra por F1:Pronto; sai para F1:Pronto.`
 
 ### `screens.md`: Inventário de telas
 

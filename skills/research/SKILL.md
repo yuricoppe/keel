@@ -14,7 +14,7 @@ Start a **background agent** with a fresh context window to do the reading, so t
 1. **The decision** this research serves, in one sentence. Research gathers facts for a decision; it does not make it.
 2. **The questions**, numbered, each narrow enough to answer with sourced facts.
 3. **Where to save**: `docs/research/<slug>.md` in the repository (slug in the docs language). Outside a repository, return the document as the agent's final answer instead.
-4. **The format**: paste the template and rules from the docs-conventions skill's `references/research.md` into the brief in full. Call the Skill tool with "docs-conventions" to get them; the subagent cannot.
+4. **The format**: paste the template and rules from the docs-conventions skill's `references/research.md` into the brief in full. Call the Skill tool with "keel:docs-conventions" to get them; the subagent cannot.
 5. **Docs language** from `AGENTS.md`.
 6. **The rules that matter most**, restated:
    - Primary sources: official docs, source code, specifications, first-party APIs, the product itself. Follow every claim to the source that owns it.
@@ -29,7 +29,7 @@ Start a **background agent** with a fresh context window to do the reading, so t
 When the question is how another product solves a job, add to the brief:
 
 - the screens or flow to study, **in the order the user meets them** (confirm the order with the owner before starting if it is not clear);
-- this project's `docs/ux/personas.md` and `docs/ux/jobs.md` (paste the relevant parts), so opportunities tie to real personas and jobs;
+- this project's `docs/ux/personas.md` and `docs/ux/jobs.md` (paste the relevant parts), so opportunities tie to real personas and jobs; if they are still pending markers, say so, and have the doc label its persona and job names as provisional;
 - the teardown sections from `references/research.md`;
 - the clean-room rule: describe behaviour in your own words, copy no text, assets or code from the other product.
 

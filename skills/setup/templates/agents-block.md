@@ -30,11 +30,11 @@ MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119. When you dep
 13. Fix the code a lint, type check or test reports. You SHOULD NOT silence it with an ignore comment or a config change.
 14. You MUST NOT present unsupported, partial or placeholder behaviour as working: tell the user in the interface and tell the owner in the pull request.
 15. A new dependency SHOULD be justified in the pull request with its licence and maintenance state. A licence that is not permissive (MIT, BSD, Apache-2.0, ISC, MPL-2.0 or similar) needs the owner's approval first.
-16. Changes to CI workflows go in their own pull request, not inside a feature or fix.
+16. Changes to CI (`.github/workflows/`, `.github/dependabot.yml`, required checks) go in their own pull request, not inside a feature or fix. The setup pull request that first creates them is the one exception.
 
 ## Interface changes
 
-17. Every UI change SHOULD meet WCAG 2.2 level AA: every action works from the keyboard with no trap and in visual order; focus is real, visible and not hidden behind other UI; every control exposes its role, a name that starts with its visible label, and its state; changes away from focus are announced; text has 4.5:1 contrast and controls and focus indicators 3:1; colour is never the only signal; targets are at least 24 by 24 CSS pixels; anything done by dragging can also be done without dragging; text at 200% and reduced motion still work.
+17. Every UI change SHOULD meet WCAG 2.2 level AA: every action works from the keyboard with no trap and in visual order; focus is real, visible and not hidden behind other UI; every control exposes its role, a name that starts with its visible label, and its state; an icon-only control has an accessible name and a tooltip that shows it on hover and on focus; changes away from focus are announced; text has 4.5:1 contrast and controls and focus indicators 3:1; colour is never the only signal; targets are at least 24 by 24 CSS pixels; anything done by dragging can also be done without dragging; text at 200% and reduced motion still work.
 18. Every UI change SHOULD build every state the spec's state matrix lists (empty, loading, partial, error, offline, disabled, success, as relevant), not only the happy path.
 19. Colours, sizes, spacing and type SHOULD come from the design tokens, never hard-coded values. The generated token file is never edited by hand.
 20. Every design or copy decision SHOULD rest on something in `docs/ux/`, a spec, an ADR or a UX round. A decision that rests on nothing is recorded in `docs/OPEN-QUESTIONS.md`.

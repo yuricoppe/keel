@@ -23,7 +23,7 @@ A **flow** is a path through the skills. Most work travels one **main flow**; a 
    - A question that needs something runnable (does this state model hold, what should this screen look like) → **`prototype`**. The winning variant or model becomes a design source.
 2. **`/keel:to-spec`** turns the thread into `docs/specs/<slug>.md`, with the UX section (flows, state matrix, edge cases, accessibility pattern, microcopy, design source) and the test seams. No interview: it synthesises.
 3. **`/keel:to-tickets`** cuts the spec into tracer-bullet slices, each an issue with acceptance criteria and blocking edges, and adds them to `docs/ROADMAP.md`.
-4. **`/keel:implement #N`** builds one slice: checks nobody else is on it, claims it, drives **`tdd`** at the agreed seams, uses **`design-to-code`** for interface work, runs the checks, then **`code-review`** (Standards, Spec, UX, Security, each in its own subagent) and opens the pull request with **`pr`**. Clear the context between slices: each run needs only its issue and the spec.
+4. **`/keel:implement #N`** builds one slice: checks nobody else is on it, claims it, drives **`tdd`** at the agreed seams, uses **`design-to-code`** for interface work, runs the checks, then **`code-review`** (Standards, Spec, UX, Security: the axes the diff touches, each in a fresh context) and opens the pull request with **`pr`**. Clear the context between slices: each run needs only its issue and the spec.
 5. The owner reviews and merges. Merging is never the agent's call.
 6. **`/keel:release`** cuts a version: pins the candidate, smoke-tests the exact deployment, gets the owner's sign-off plus an independent verifier's, promotes without rebuilding, tags, and checks publication.
 
@@ -41,7 +41,7 @@ The agent reaches for these on its own; you can also call them directly.
 - **`research`**: a sourced investigation in `docs/research/`, including competitor teardowns.
 - **`prototype`**: throwaway code that answers one design question.
 - **`design-to-code`**: Figma, a handoff or a prototype into components and tokens.
-- **`code-review`**: the four-axis review of any branch against a fixed point.
+- **`code-review`**: the review of any branch against a fixed point, on the axes the diff touches.
 - **`wizard`**: a script that walks you through steps only a human can do (accounts, secrets, DNS, the Vercel link).
 
 ## Vocabulary underneath

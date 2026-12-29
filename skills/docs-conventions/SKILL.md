@@ -18,6 +18,33 @@ Two things stay in English whatever the docs language, because skills and tools 
 
 Agent-facing files (`AGENTS.md`, `CLAUDE.md`) are in English. Issues, pull requests, commits, branch names and code are in English.
 
+## keel terms
+
+keel's own words, the same in every project. In docs written in another language, the words in **bold** stay in English; the rest are translated.
+
+| Term | Means |
+|---|---|
+| **spec** | One feature, in `docs/specs/`. A spec is cut into slices; it is never itself called a slice. |
+| **slice** | One tracer-bullet ticket: an issue that lets the user do something new end to end. Numbered in `ROADMAP.md`. |
+| enabling ticket | An issue with no user-visible outcome that unblocks slices: scaffold, CI, an owner step, infrastructure a seam needs. Listed in the roadmap's preparation table, never as a slice. |
+| design ticket | An enabling ticket that produces a design source (a prototype or a handoff) for states the spec marks `a desenhar`. |
+| round | One UX round, in `docs/ux/rounds/`. |
+| **issue**, **pull request**, **commit**, **ADR**, **token** | As in GitHub and design systems. |
+
+## Project weight
+
+`AGENTS.md`, `## This repository`, line `Weight:`, sets how much ceremony the project gets. Skills read it and follow this table; nothing else defines it.
+
+| | light | standard | full |
+|---|---|---|---|
+| For | A small tool: one or two screens, one person, no accounts or payments | A product with several flows | Accounts, money, personal data, many contributors |
+| `docs/ux/` | 5 files: `principles.md`, `personas.md` (with the jobs as a section), `flows.md` (with the screen table as a section), `voice.md`, `accessibility.md` (with the definition of done as a section) | All 12 files | All 12 files |
+| Research | Only when the owner asks | When a decision needs outside facts | Also a competitor teardown when a product starts |
+| Code review | The relevant axes in one subagent | The relevant axes in parallel subagents | Every axis in parallel subagents |
+| Release verifier | First release and package publications | Every release | Every release, plus a UX pass on the staged artifact |
+
+When the weight changes, the missing foundation files are created with pending markers; extra ones are kept.
+
 ## Layout
 
 | Path | What it holds | Format |
@@ -57,7 +84,8 @@ A divergence between sources is a finding to record (`docs/audits/`, or a note i
 ## Two rules every doc obeys
 
 - **Status lives in one place.** Execution status (open, in progress, done) lives in the issue tracker. `ROADMAP.md` and specs link to issues and never carry a status column or live checkboxes.
-- **Traceability.** Every design or copy decision in `docs/ux/` or a spec names what it rests on: a persona, a job, an ADR, a research doc or a UX round. A decision that rests on nothing is an assumption and goes to `OPEN-QUESTIONS.md`.
+- **Traceability.** Every design or copy decision in `docs/ux/`, `ROADMAP.md` or a spec names what it rests on, in brackets at the end of the line: `[persona: Bia]`, `[job: J2]`, `[ADR 0004]`, `[research: <slug>]`, `[round 3]`, or `[dono: YYYY-MM-DD]` when the owner decided it in a session. A decision that rests on none of these is an assumption and goes to `OPEN-QUESTIONS.md`.
+- **One home per fact.** A decision is written once, where it is used (the glossary, a UX file, an ADR, a spec). Other files link to it instead of restating it.
 
 ## Severity scale
 
