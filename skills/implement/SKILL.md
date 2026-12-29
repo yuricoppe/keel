@@ -12,7 +12,7 @@ Build the work one ticket describes. The owner passes an issue (`#12`) or a loca
 
 ## 1. Read
 
-- The issue in full, comments included, and its spec (`docs/specs/<slug>.md`). State the issue's title before starting.
+- The issue in full, comments included, and its spec (`docs/specs/<slug>.md`). State the issue's title before starting. A design ticket is not built here: tell the owner to run `/keel:design-direction #N`, and stop.
 - `AGENTS.md`: the rules, the commands, the decision mode, the design source.
 - `GLOSSARY.md`, the ADRs in the area, and the `docs/ux/` files the ticket touches.
 - The blockers. A blocker counts as done when its code is merged on the default branch, even if its issue stays open for evidence or sign-off. If a blocker's code is not merged, say so and stop.

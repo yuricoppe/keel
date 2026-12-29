@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.0] - 2026-12-29
+
+Ofício de design e mapa de jornada (#12). O teste é um piloto novo, menor que o contrast-lab.
+
+### Novo
+- `design-direction` (`/keel:design-direction #N`): sem Figma, decide a direção visual e de interação em rodadas de perguntas, constrói duas ou três direções em alta fidelidade na tela real, nos estados que importam e dentro do WCAG, e registra a escolhida como origem do design. O `to-tickets` cria o ticket de design que ela fecha.
+- **Design de interação na spec**: para cada elemento, a prioridade, quando aparece e o componente, com o porquê.
+- **Quinta lente na `ux-review`, ofício**: hierarquia, o que esconder, quando aparece, componente certo, densidade e identidade, a partir de uma referência única (`ux-modeling/references/craft.md`) com uma tabela de escolha de componentes e uma lista de cheiros.
+- `journey-review`: o fluxo do `flows.md` como mapa interativo de screenshots reais, com desvios, erros e novas tentativas; captura cada estado com a origem registrada. Usada na rodada de UX, como evidência de PR que muda um fluxo e como registro de design quando não há origem. Baseada em OffloopHQ/ui-journey-review, aceitando produtos com um tema só.
+
 ## [0.2.0] - 2026-12-29
 
 Corrige as 58 lacunas encontradas rodando o keel 0.1 de ponta a ponta no contrast-lab (#4 a #10).

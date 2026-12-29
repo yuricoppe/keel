@@ -40,9 +40,10 @@ Depois, em cada repositório, rode `/keel:setup` uma vez.
 | [grill](skills/grill/SKILL.md) | Entrevista que afia a ideia e escreve glossário, ADRs, fundamentos de UX, ideias e decisões enquanto acontece. |
 | [to-spec](skills/to-spec/SKILL.md) | Transforma a conversa em `docs/specs/<slug>.md`, com a seção de UX e os seams de teste. |
 | [to-tickets](skills/to-tickets/SKILL.md) | Corta a spec em fatias verticais, uma issue por fatia, com dependências, e atualiza o roadmap. |
+| [design-direction](skills/design-direction/SKILL.md) | Sem Figma: decide a direção visual e de interação em rodadas de perguntas, constrói duas ou três direções em alta fidelidade na tela real e registra a escolhida como origem do design. |
 | [implement](skills/implement/SKILL.md) | Constrói uma fatia: verifica e reivindica, TDD, design para código, checks, review em quatro eixos, PR. |
 | [release](skills/release/SKILL.md) | Fixa o candidato, testa o artefato exato, coleta sua assinatura e a de um verificador independente, promove sem recompilar. |
-| [ux-round](skills/ux-round/SKILL.md) | Depois de você usar uma build: sua evidência mais as quatro lentes de UX, numa rodada datada. |
+| [ux-round](skills/ux-round/SKILL.md) | Depois de você usar uma build: sua evidência mais as cinco lentes de UX, numa rodada datada. |
 
 **Usadas pelo agente** (e por você, se quiser):
 
@@ -59,7 +60,8 @@ Depois, em cada repositório, rode `/keel:setup` uma vez.
 | [design-to-code](skills/design-to-code/SKILL.md) | Do Figma, de um handoff, de um protótipo ou só da spec para componentes e tokens. |
 | [codebase-design](skills/codebase-design/SKILL.md) | Módulos profundos e seams, de Matt Pocock. |
 | [code-review](skills/code-review/SKILL.md) | Review em quatro eixos separados: Padrões, Spec, UX e Segurança. |
-| [ux-review](skills/ux-review/SKILL.md) | Heurísticas, WCAG 2.2 AA, estados e microcopy, com contraste e alvo calculados por script. |
+| [ux-review](skills/ux-review/SKILL.md) | Heurísticas, WCAG 2.2 AA, estados, microcopy e ofício (hierarquia, o que esconder, quando aparece, componente certo), com contraste e alvo calculados por script. |
+| [journey-review](skills/journey-review/SKILL.md) | O fluxo como mapa interativo de screenshots reais, com desvios, erros e novas tentativas. Baseado em [OffloopHQ/ui-journey-review](https://github.com/OffloopHQ/ui-journey-review). |
 | [pr](skills/pr/SKILL.md) | O formato da descrição de PR. |
 | [wizard](skills/wizard/SKILL.md) | Script guiado para o que só uma pessoa pode fazer, de Matt Pocock. |
 
@@ -77,4 +79,4 @@ O texto das skills é em inglês. A documentação que elas geram em cada projet
 
 ## Licença
 
-MIT. Partes adaptadas de [mattpocock/skills](https://github.com/mattpocock/skills), também MIT: veja [NOTICE](NOTICE).
+MIT. Partes adaptadas de [mattpocock/skills](https://github.com/mattpocock/skills) e de [OffloopHQ/ui-journey-review](https://github.com/OffloopHQ/ui-journey-review), também MIT: veja [NOTICE](NOTICE).

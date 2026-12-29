@@ -32,7 +32,7 @@ Explore the code the spec touches. Look for prefactoring that makes the work eas
 
 **Enabling tickets**, from the spec:
 
-- **Design ticket** whenever the spec's state matrix has `a desenhar` rows: one ticket that produces a design source for them (a prototype through `keel:prototype`, or a handoff), blocking every slice that builds those rows.
+- **Design ticket** whenever the spec's state matrix has `a desenhar` rows: one ticket that produces a design source for them, blocking every slice that builds those rows. With no Figma, its body says the owner runs `/keel:design-direction #N`; with a designer delivering in Figma or a handoff, it waits for that delivery.
 - **Infrastructure** for each item under the spec's "Precisa de".
 - **Owner steps** (linking a deployment, creating a secret): `ready-for-human`, with the wizard that helps, if there is one.
 

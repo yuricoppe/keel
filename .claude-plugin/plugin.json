@@ -1,6 +1,6 @@
 {
   "name": "keel",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Skills for building software from idea to deploy and maintenance, with UX and accessibility built into every phase: grilling, research, UX modeling, specs, tracer-bullet tickets, TDD, four-axis review, UX rounds and releases that promote the exact tested artifact.",
   "author": {
     "name": "yuricoppe",
@@ -30,12 +30,14 @@
     "./skills/prototype",
     "./skills/to-spec",
     "./skills/to-tickets",
+    "./skills/design-direction",
     "./skills/implement",
     "./skills/tdd",
     "./skills/design-to-code",
     "./skills/codebase-design",
     "./skills/code-review",
     "./skills/ux-review",
+    "./skills/journey-review",
     "./skills/pr",
     "./skills/release",
     "./skills/wizard",
