@@ -27,6 +27,8 @@ Modo de decisão: {perguntar | assumir com registro}, definido pelo dono em YYYY
 
 ## Rules
 
+- **"Decididas pelo dono" holds only what has no other home**: a decision that is not written into the glossary, a UX file, an ADR or a spec, or one that reverses an assumption. A decision written elsewhere carries its own `[dono: YYYY-MM-DD]` trace there and gets no entry here.
+
 - In **ask** mode, the "Assumidas" section only receives assumptions the owner explicitly let stand ("assume and move on" for that question).
 - In **assume** mode, the agent decides open questions, records them under "Assumidas" with the "Se estiver errada" line, and carries on. Irreversible steps (merge, release, publishing, secrets, deleting data, spending money) are never assumed: they stay under "Em aberto" until the owner answers.
 - When the owner confirms or reverses an assumption, move it to "Decididas pelo dono", keep its number in a note ("antes suposição 4"), and fix whatever it dragged.
